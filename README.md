@@ -35,7 +35,12 @@ swayko.com/
 │   │   ├── support_pl.html
 │   │   ├── privacyPolicy.html
 │   │   └── privacyPolicy_pl.html
-│   └── ClickGame/
+│   ├── ClickGame/
+│   │   ├── support.html
+│   │   ├── support_pl.html
+│   │   ├── privacyPolicy.html
+│   │   └── privacyPolicy_pl.html
+│   └── Glassmith/
 │       ├── support.html
 │       ├── support_pl.html
 │       ├── privacyPolicy.html

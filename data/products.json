@@ -58,6 +58,25 @@
             "featured": true
         },
         {
+            "id": "glassmith-ios",
+            "name": {
+                "pl": "Glassmith: Witraże i logika",
+                "en": "Glassmith: Stained Glass Logic"
+            },
+            "description": {
+                "pl": "Codzienna łamigłówka logiczna - układaj przezroczyste szybki tak, by ich mieszające się barwy złożyły docelowy witraż.",
+                "en": "Daily logic puzzle - lay translucent glass panes so their mixing colors recreate the target stained-glass window."
+            },
+            "category": "mobile",
+            "technologies": ["Swift", "SwiftUI", "iOS"],
+            "icon": "🪟",
+            "image": "",
+            "url": "",
+            "supportUrl": "appstore/Glassmith/support.html",
+            "privacyPolicyUrl": "appstore/Glassmith/privacyPolicy.html",
+            "featured": true
+        },
+        {
             "id": "brewing-calculator",
             "name": {
                 "pl": "Kalkulator Piwowarski",

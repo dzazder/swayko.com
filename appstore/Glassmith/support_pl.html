@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomoc - Glassmith</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-bg: #0a0a0b;
+            --color-bg-secondary: #111113;
+            --color-text: #f5f5f7;
+            --color-text-secondary: #8e8e93;
+            --color-accent: #29c4e0;
+            --color-accent-secondary: #e0479e;
+            --color-border: rgba(255, 255, 255, 0.08);
+            --font-display: 'Syne', sans-serif;
+            --font-serif: 'Instrument Serif', serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-display);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .app-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: var(--color-text-secondary);
+            font-size: 1rem;
+        }
+
+        .lang-switch {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .lang-switch a {
+            padding: 0.5rem 1.5rem;
+            border: 1px solid var(--color-border);
+            border-radius: 2rem;
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: all 0.2s ease;
+        }
+
+        .lang-switch a:hover,
+        .lang-switch a.active {
+            border-color: var(--color-accent);
+            color: var(--color-accent);
+        }
+
+        .lang-switch a.active {
+            background: rgba(41, 196, 224, 0.1);
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 2.5rem 0 1rem;
+            color: var(--color-text);
+        }
+
+        h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin: 2rem 0 0.75rem;
+            color: var(--color-accent);
+        }
+
+        p {
+            color: var(--color-text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        strong {
+            color: var(--color-text);
+        }
+
+        ul, ol {
+            margin: 1rem 0;
+            padding-left: 0;
+            list-style: none;
+        }
+
+        ul li, ol li {
+            color: var(--color-text-secondary);
+            padding-left: 1.5rem;
+            position: relative;
+            margin-bottom: 0.5rem;
+        }
+
+        ul li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--color-accent);
+        }
+
+        ol {
+            counter-reset: item;
+        }
+
+        ol li::before {
+            content: counter(item) ".";
+            counter-increment: item;
+            position: absolute;
+            left: 0;
+            color: var(--color-accent);
+            font-weight: 600;
+        }
+
+        .highlight-box {
+            background: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .highlight-box p {
+            margin: 0;
+            color: var(--color-text);
+        }
+
+        .faq-item {
+            background: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .faq-question {
+            font-weight: 600;
+            color: var(--color-text);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .faq-question::before {
+            content: 'Q';
+            background: var(--color-accent);
+            color: var(--color-bg);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .faq-answer {
+            color: var(--color-text-secondary);
+            padding-left: 2.25rem;
+        }
+
+        .contact-card {
+            background: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .contact-card h3 {
+            margin-top: 0;
+        }
+
+        .contact-email {
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-secondary) 100%);
+            color: var(--color-bg);
+            text-decoration: none;
+            border-radius: 2rem;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .contact-email:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(41, 196, 224, 0.3);
+        }
+
+        a {
+            color: var(--color-accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .nav-links a {
+            color: var(--color-text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-accent);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .feature-card {
+            background: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-name {
+            font-weight: 600;
+            color: var(--color-text);
+            font-size: 0.9rem;
+        }
+
+        .warning-box {
+            background: rgba(41, 196, 224, 0.1);
+            border: 1px solid rgba(41, 196, 224, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .warning-box p {
+            margin: 0;
+            color: var(--color-accent);
+        }
+
+        footer {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--color-border);
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="app-icon">🪟</div>
+            <h1>Pomoc</h1>
+            <p class="subtitle">Glassmith — Witraże i logika</p>
+            <div class="lang-switch">
+                <a href="support.html">🇬🇧 English</a>
+                <a href="support_pl.html" class="active">🇵🇱 Polski</a>
+            </div>
+        </header>
+
+        <main>
+            <h2>O grze Glassmith</h2>
+            <p>Glassmith to codzienna łamigłówka logiczna o witrażach. Układasz na planszy przezroczyste szybki w kolorach cyjan, magenta i żółty. Tam, gdzie się nakładają, barwy mieszają się jak prawdziwe szkło, a Twoim celem jest odtworzenie docelowego witrażu.</p>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">☀️</div>
+                    <div class="feature-name">Okno dnia</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🪟</div>
+                    <div class="feature-name">96 okien</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <div class="feature-name">Mieszanie barw</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👁️</div>
+                    <div class="feature-name">Tryb dla daltonistów</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛠️</div>
+                    <div class="feature-name">Warsztat (Pro)</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚫</div>
+                    <div class="feature-name">Bez reklam</div>
+                </div>
+            </div>
+
+            <h2>Jak grać?</h2>
+            <ol>
+                <li><strong>Spójrz na wzór</strong> — małe okno u góry pokazuje kolory do odtworzenia</li>
+                <li><strong>Przeciągaj szybki</strong> z zasobnika na planszę; same dopasowują się do siatki</li>
+                <li><strong>Stuknij szybkę</strong>, aby ją obrócić</li>
+                <li><strong>Mieszaj barwy</strong> — cyjan + żółty = zielony, magenta + żółty = czerwony, cyjan + magenta = indygo, wszystkie trzy = noc</li>
+                <li><strong>Odtwórz witraż</strong> — wygrywa każde ułożenie, które daje docelowy obraz</li>
+            </ol>
+
+            <div class="highlight-box">
+                <p>Kolejność szybek nigdy nie ma znaczenia — liczy się tylko, gdzie leży każda z nich. <strong>Ustawienia › Jak grać</strong> opisuje wszystkie kolory, a <strong>Ustawienia › Powtórz samouczek</strong> pokazuje samouczek ponownie.</p>
+            </div>
+
+            <h2>Wersja darmowa i Pro</h2>
+            <ul>
+                <li><strong>Za darmo:</strong> okno dnia, rozdziały 1–2 (48 okien), tryb dla daltonistów i 3 darmowe podpowiedzi dziennie</li>
+                <li><strong>Glassmith Pro</strong> (zakup jednorazowy): rozdziały 3–4 (kolejne 48 okien), archiwum okien dnia, nieskończony Warsztat i 5 darmowych podpowiedzi dziennie</li>
+                <li><strong>Paczki podpowiedzi:</strong> 10 lub 40 dodatkowych podpowiedzi</li>
+                <li>Bez reklam, bez żyć, bez subskrypcji</li>
+            </ul>
+
+            <h2>Najczęstsze pytania</h2>
+            <div class="faq-item">
+                <div class="faq-question">Czy okno dnia jest takie samo dla wszystkich?</div>
+                <p class="faq-answer">Tak. Tego samego dnia kalendarzowego wszyscy gracze dostają to samo okno (według daty w urządzeniu).</p>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Kupiłem Glassmith Pro na innym urządzeniu albo przed ponowną instalacją. Jak je odzyskać?</div>
+                <p class="faq-answer">Otwórz <strong>Ustawienia › Przywróć zakupy</strong> (albo „Przywróć zakupy” na ekranie Pro), będąc zalogowanym na to samo konto Apple. Pro działa też dla rodziny w ramach Chmury rodzinnej.</p>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Podpowiedzi zniknęły po ponownej instalacji.</div>
+                <p class="faq-answer">Podpowiedzi są jednorazowe i zapisane tylko na urządzeniu, więc nie wracają po usunięciu aplikacji. Darmowe podpowiedzi odnawiają się codziennie (3, a z Pro 5).</p>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Czy postęp synchronizuje się między urządzeniami?</div>
+                <p class="faq-answer">Nie w wersji 1.0. Postęp jest zapisany na urządzeniu i trafia do jego kopii zapasowej.</p>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Jestem daltonistą. Czy mogę grać?</div>
+                <p class="faq-answer">Tak. Włącz <strong>Ustawienia › Wzory dla daltonistów</strong>: cyjan to linie poziome, magenta ukośne, żółty kropki. Mieszanki pokazują nałożone wzory. Funkcja jest darmowa i włącza się sama, jeśli w iOS jest włączone „Rozróżnianie bez koloru”.</p>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Jak uzyskać zwrot pieniędzy?</div>
+                <p class="faq-answer">Zakupy obsługuje Apple. O zwrot poproś na <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener">reportaproblem.apple.com</a>.</p>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Czy moje dane są bezpieczne?</div>
+                <p class="faq-answer">Tak. Glassmith nie zbiera żadnych danych — wszystko zostaje na Twoim urządzeniu. Zobacz <a href="privacyPolicy_pl.html">Politykę prywatności</a>.</p>
+            </div>
+
+            <h2>Kontakt</h2>
+            <div class="contact-card">
+                <h3>Potrzebujesz pomocy?</h3>
+                <p>Jeśli nie znalazłeś odpowiedzi albo chcesz zgłosić błąd, napisz do nas. Zwykle odpowiadamy w ciągu kilku dni.</p>
+                <a href="mailto:support@swayko.com" class="contact-email">support@swayko.com</a>
+            </div>
+
+            <div class="nav-links">
+                <a href="privacyPolicy_pl.html">Polityka prywatności</a>
+            </div>
+        </main>
+
+        <footer>
+            <p>© 2026 Swayko. Wszelkie prawa zastrzeżone.</p>
+        </footer>
+    </div>
+</body>
+</html>
